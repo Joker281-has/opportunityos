@@ -1,0 +1,20 @@
+version: "3.9"
+services:
+  postgres:
+    image: supabase/postgres:15.1.1.61
+    container_name: opportunityos-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_PASSWORD: supabase
+      POSTGRES_USER: supabase
+      POSTGRES_DB: postgres
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "supabase"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+volumes:
+  postgres-data:

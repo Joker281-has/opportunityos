@@ -1,0 +1,21 @@
+{
+  "name": "opportunityos",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"cd backend && npm run dev\" \"cd frontend && npm run dev\"",
+    "build": "cd backend && npm run build && cd ../frontend && npm run build",
+    "lint": "cd backend && npm run lint && cd ../frontend && npm run lint",
+    "validate": "node scripts/validate.js",
+    "validate:ai": "node scripts/validate-ai.js",
+    "validate:graph": "node scripts/validate-graph.js",
+    "validate:market": "node scripts/validate-market.js",
+    "validate:monetization": "node scripts/validate-monetization.js",
+    "validate:agents": "node scripts/validate-agents.js",
+    "validate:community": "node scripts/validate-community.js",
+    "validate:multiagent": "node scripts/validate-multiagent.js"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

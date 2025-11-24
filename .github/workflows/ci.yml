@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - '**'
+  pull_request:
+
+jobs:
+  smoke-tests:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_URL: http://localhost
+      SUPABASE_SERVICE_KEY: dummy
+      OPENAI_API_KEY: ""
+      NEXT_PUBLIC_BACKEND_URL: http://localhost:4000
+      PORT: 4000
+      NODE_ENV: test
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install root dependencies
+        run: npm install
+
+      - name: Install backend dependencies
+        run: npm install
+        working-directory: backend
+
+      - name: Install frontend dependencies
+        run: npm install
+        working-directory: frontend
+
+      - name: Run lint checks
+        run: npm run lint
+
+      - name: Build backend
+        run: npm run build
+        working-directory: backend
+
+      - name: Build frontend
+        run: npm run build
+        working-directory: frontend
+
+      - name: Run validation suite
+        run: npm run validate
+
+      - name: Validate AI routing
+        run: npm run validate:ai
+
+      - name: Validate opportunity graph
+        run: npm run validate:graph
+
+      - name: Validate multi-agent workflows
+        run: npm run validate:multiagent
